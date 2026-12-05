@@ -1,0 +1,77 @@
+{
+  "DRY_RUN": true,
+  "data": {
+    "coingecko_base": "https://api.coingecko.com/api/v3",
+    "dexscreener_base": "https://api.dexscreener.com",
+    "geckoterminal_base": "https://api.geckoterminal.com/api/v2",
+    "max_candles": 400,
+    "poll_interval_s": 60,
+    "request_pace_ms": 2200,
+    "screen_interval_min": 15,
+    "sol_usd_fallback": 65,
+    "watchlist_mints": []
+  },
+  "execution": {
+    "confirm_commitment": "confirmed",
+    "live_slippage_pct": 2,
+    "min_sol_buffer": 0.02,
+    "send_timeout_ms": 60000,
+    "slippage_pct": 0.5
+  },
+  "exit": {
+    "note": "TP +40% / SL -30% diputuskan user 2026-12-06 dari MFE/MAE + grid backtest 103 lot (eksekusi realistis: +1,09%/trade, WR 53%). JANGAN pakai SL ketat: SL -5% tampak terbaik di backtest close (+1,40%) tapi RUGI -1,13% di eksekusi realistis (wick-out).",
+    "sl_pct": -30,
+    "time_stop_s": 5340,
+    "tp_pct": 40
+  },
+  "fees": {
+    "note": "PumpSwap: LP 20 bps + protocol 5 bps = 0,25%/side.",
+    "pumpswap_fee_bps_per_side": 25
+  },
+  "filter": {
+    "mc_core_max_sol": 8868,
+    "mc_core_min_sol": 1402,
+    "mc_max_sol": 28659,
+    "mc_median_sol": 2282,
+    "mc_min_sol": 1069,
+    "min_age_hours": 24,
+    "min_holders": 100,
+    "venue": "pumpswap"
+  },
+  "note": "ammolite v1 — replika play wallet Ah8v (swing pasca-graduasi PumpSwap, buy-the-dip). Semua angka dari analisis on-chain wallet itu (103 buy, 52 mint). Bagian bertanda ASUMSI bukan observasi — perlu kalibrasi.",
+  "notify": {
+    "daily_summary_hour_local": 21,
+    "on_daily_summary": true,
+    "on_entry": true,
+    "on_error": true,
+    "on_exit": true
+  },
+  "risk": {
+    "daily_loss_cap_sol": null,
+    "max_open_positions": 3,
+    "max_open_positions_note": "ASUMSI, bukan observasi — wallet hanya terlihat punya 3 posisi terbuka di akhir window. Kalibrasi sebelum live.",
+    "paper_capital_sol": 1
+  },
+  "size": {
+    "default_sol": 0.2,
+    "max_sol": 1,
+    "min_sol": 0.2,
+    "note": "Dry run bermodal 1 SOL (keputusan user 2026-12-06): entry 0,2 SOL. PERHATIAN: 0,2 SOL berada di bucket <1 SOL — satu-satunya bucket ukuran yang merugi di data wallet (-3,03%); ini BUKAN ukuran wallet aslinya (median 1,71 SOL, titik manis 1-2 SOL). Berlaku untuk paper DAN live (live bisa override via AMMOLITE_SIZE_SOL)."
+  },
+  "trigger": {
+    "drop_pct": 8,
+    "drop_window_min": 15,
+    "drop_zone_max_pct": 8,
+    "drop_zone_min_pct": 5,
+    "require_volume_confirm": true,
+    "volume_avg_window_min": 60,
+    "volume_ratio_min": 2
+  },
+  "rpc": {
+    "urls": [
+      "https://api.mainnet-beta.solana.com",
+      "https://solana-rpc.publicnode.com"
+    ],
+    "note": "Rolling RPC live: env SOLANA_RPC_URLS (comma-separated) menang sebagai daftar; lalu env SOLANA_RPC_URL tunggal dicoba PERTAMA + default di belakangnya; lalu config rpc.urls; terakhir default di atas. Rotasi sekali per kegagalan (round-robin), backoff 1s->2s->4s, maks 30s, reset saat sukses."
+  }
+}

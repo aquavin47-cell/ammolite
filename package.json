@@ -1,0 +1,22 @@
+{
+  "dependencies": {
+    "@pump-fun/pump-swap-sdk": "^2.1.0",
+    "@solana/spl-token": "^0.4.13",
+    "@solana/web3.js": "^1.98.0",
+    "bn.js": "^5.2.1",
+    "bs58": "^6.0.0"
+  },
+  "description": "Replika play wallet Ah8v — swing pasca-graduasi PumpSwap, buy-the-dip. Paper (DRY_RUN) default; live via PumpSwap SDK.",
+  "engines": {
+    "node": ">=22"
+  },
+  "main": "src/index.js",
+  "name": "ammolite",
+  "scripts": {
+    "demo": "AMMOLITE_DEMO=1 node src/index.js",
+    "start": "node src/index.js",
+    "test": "node test/trigger.test.js && node test/rpc.test.js && AMMOLITE_DEMO=1 node src/index.js"
+  },
+  "type": "module",
+  "version": "0.1.0"
+}
