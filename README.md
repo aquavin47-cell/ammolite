@@ -1,6 +1,6 @@
 # ammolite
 
-Replika play wallet `Ah8v8NYkmsrzPEuq6mypoQjzT12GBA7DiFpfdGizXhQT` — **swing pasca-graduasi PumpSwap, buy-the-dip**. Disusun dari analisis on-chain wallet itu (417 signature, 104 buy, 200 trip, 52 mint, 2026-12-05).
+ — **swing pasca-graduasi PumpSwap, buy-the-dip**. Disusun dari analisis on-chain wallet itu (417 signature, 104 buy, 200 trip, 52 mint, 2026-12-05).
 
 Proyek ini **terpisah** dari bot lain. Tidak memakai PumpPortal — play ini PumpSwap.
 
